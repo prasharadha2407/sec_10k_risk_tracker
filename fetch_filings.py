@@ -21,6 +21,7 @@ def get_10k_filings(cik):
     filings = pd.DataFrame({
         "form": recent["form"],
         "filing_date": recent["filingDate"],
+        "report_date": recent["reportDate"],
         "accession_number": recent["accessionNumber"],
         "document": recent["primaryDocument"],
     })
