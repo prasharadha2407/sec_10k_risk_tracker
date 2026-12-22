@@ -28,13 +28,22 @@ def html_to_text(html):
     text = text.replace("\xa0", " ")
     return re.sub(r"\s+", " ", text)
 
+def loose(phrase):
+    """Regex that tolerates a stray space inside words.
+
+    Small-caps headings (e.g. Microsoft's) get split in the HTML, so
+    'RISK FACTORS' can come out as 'R ISK F ACTORS' after text extraction.
+    """
+    words = [r"\s?".join(re.escape(c) for c in w) for w in phrase.split()]
+    return r"\s+".join(words)
 
 def extract_risk_factors(text):
     """Return the Item 1A section, or an empty string if not found."""
-    start_pattern = r"item\s*1a\.?\s*[-–—:]?\s*risk\s+factors"
+    start_pattern = r"item\s*1a\.?\s*[-–—:]?\s*" + loose("risk factors")
     end_pattern = (
-        r"item\s*(?:1b|1c|2)\.?\s*[-–—:]?\s*"
-        r"(?:unresolved|cybersecurity|properties)"
+        r"item\s*(?:1b|1c|2)\.?\s*[-–—:]?\s*(?:"
+        + "|".join(loose(w) for w in ["unresolved", "cybersecurity", "properties"])
+        + ")"
     )
 
     starts = [m.start() for m in re.finditer(start_pattern, text, re.IGNORECASE)]

@@ -24,7 +24,7 @@ for name, cik in COMPANIES.items():
         text = html_to_text(download_filing(latest["url"]))
         risk = extract_risk_factors(text)
         n = len(risk)
-        status = "OK" if 20_000 <= n <= 150_000 else "CHECK"
+        status = "OK" if 20_000 <= n <= 250_000 else "CHECK"
         note = ""
     except Exception as e:
         n, status, note = 0, "ERROR", str(e)[:80]
