@@ -44,6 +44,9 @@ records, failures = [], []
 for name, cik in COMPANIES.items():
     try:
         filings = get_10k_filings(cik).head(YEARS)
+        if len(filings) < YEARS:
+            logging.warning("%s: only %d filings found", name, len(filings))
+            print(f"WARN  {name}: only {len(filings)} 10-Ks found")
     except Exception as e:
         logging.error("%s: could not fetch filing list: %s", name, e)
         failures.append({"company": name, "year": None, "reason": str(e)})
